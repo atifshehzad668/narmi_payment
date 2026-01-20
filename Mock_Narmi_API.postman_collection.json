@@ -1,0 +1,382 @@
+{
+    "info": {
+        "name": "Mock Narmi Banking API",
+        "description": "Complete API collection for testing Mock Narmi banking system in Laravel",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000/api",
+            "type": "string"
+        },
+        {
+            "key": "auth_token",
+            "value": "YOUR_SANCTUM_TOKEN_HERE",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Payment Management",
+            "item": [
+                {
+                    "name": "Create Payment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{auth_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"from_account_id\": \"acct_checking_001\",\n  \"to_account_id\": \"acct_external_456\",\n  \"amount\": 500.00,\n  \"type\": \"ACH\",\n  \"description\": \"Payment for services rendered\",\n  \"recipient_name\": \"John Doe\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/payments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payments"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Payments",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{auth_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/payments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payments"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Payments (Filtered by Status)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{auth_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/payments?status=COMPLETED",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payments"
+                            ],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "COMPLETED"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Payment by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{auth_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/payments/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payments",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Check Payment Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{auth_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/payments/1/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payments",
+                                "1",
+                                "status"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel Payment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{auth_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/payments/1/cancel",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "payments",
+                                "1",
+                                "cancel"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Mock Narmi API",
+            "item": [
+                {
+                    "name": "Get All Accounts",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/mock/narmi/accounts",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "mock",
+                                "narmi",
+                                "accounts"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Account by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/mock/narmi/accounts/acct_checking_001",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "mock",
+                                "narmi",
+                                "accounts",
+                                "acct_checking_001"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create Payment (Mock Narmi)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"from_account_id\": \"acct_checking_001\",\n  \"to_account_id\": \"acct_external_456\",\n  \"amount\": 250.00,\n  \"type\": \"ACH\",\n  \"description\": \"Test payment\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/mock/narmi/payments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "mock",
+                                "narmi",
+                                "payments"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Payment Status (Mock Narmi)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/mock/narmi/payments/pay_ABC123",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "mock",
+                                "narmi",
+                                "payments",
+                                "pay_ABC123"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel Payment (Mock Narmi)",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/mock/narmi/payments/pay_ABC123/cancel",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "mock",
+                                "narmi",
+                                "payments",
+                                "pay_ABC123",
+                                "cancel"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Account Transactions",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/mock/narmi/accounts/acct_checking_001/transactions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "mock",
+                                "narmi",
+                                "accounts",
+                                "acct_checking_001",
+                                "transactions"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Webhooks",
+            "item": [
+                {
+                    "name": "Webhook - Payment Completed",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"event_type\": \"payment.completed\",\n  \"payment_id\": \"pay_ABC123\",\n  \"status\": \"COMPLETED\",\n  \"amount\": 500.00,\n  \"completed_at\": \"2026-01-19T10:00:00Z\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/webhook/narmi",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "webhook",
+                                "narmi"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Webhook - Payment Failed",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"event_type\": \"payment.failed\",\n  \"payment_id\": \"pay_ABC123\",\n  \"status\": \"FAILED\",\n  \"failure_reason\": \"Insufficient funds\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/webhook/narmi",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "webhook",
+                                "narmi"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Webhook - Payment Processing",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"event_type\": \"payment.processing\",\n  \"payment_id\": \"pay_ABC123\",\n  \"status\": \"PROCESSING\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/webhook/narmi",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "webhook",
+                                "narmi"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
